@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" class="cms-pending" class="cms-pending">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff"><title>Sign in | LINKORA</title>
+<link rel="stylesheet" href="auth.css">
+<link rel="stylesheet" href="public-cms.css?v=20261226-fix8"></head>
+<body>
+<main class="auth-page">
+  <section class="visual-panel" aria-label="Welcome to LINKORA">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span><span>LINKORA</span></a>
+    <div class="visual-content">
+      <div class="intro-copy"><span class="eyebrow">ONE ACCOUNT. MORE POSSIBILITIES.</span><h1>Good things<br><em>travel further.</em></h1><p>Stay connected across borders with virtual numbers and thoughtful gifts, all in one place.</p></div>
+      <div class="phone-scene" aria-label="Preview of LINKORA services">
+        <div class="phone-shadow"></div><div class="phone"><div class="phone-notch"></div><div class="phone-status"><span>9:41</span><span>●●● ▰</span></div><div class="phone-head"><span class="mini-logo">L</span><span>LINKORA</span><span class="avatar-dot">T</span></div><div class="phone-greeting"><small>YOUR WORLD, CONNECTED</small><strong>What would you<br>like to do today?</strong></div><div class="phone-balance"><span>Available services</span><b>Explore what’s possible</b></div><div class="phone-actions"><div class="phone-tile"><span class="tile-icon number-icon">＋</span><b>Virtual numbers</b><small>Connect worldwide</small><div class="flags"><i>🇬🇧</i><i>🇺🇸</i><i>🇨🇦</i><i>🇳🇬</i></div></div><div class="phone-tile gift-tile"><span class="tile-icon gift-icon">♧</span><b>Send a gift</b><small>Make someone smile</small><div class="gift-art"><span>🎁</span><span>🌷</span><span>⌂</span></div></div></div><div class="phone-bottom"><i></i><i></i><i></i><i></i></div></div>
+        <div class="float-card float-one"><span>🌍</span><div><b>Across borders</b><small>One connected world</small></div></div><div class="float-card float-two"><span>🎁</span><div><b>Send something special</b><small>Gifts made meaningful</small></div></div>
+      </div>
+    </div>
+    <div class="visual-foot"><span>Connecting you beyond borders.</span><span>01 — 02</span></div>
+  </section>
+  <section class="form-panel" aria-label="Account access">
+    <div class="form-wrap">
+      <a class="mobile-brand" href="index.html"><span class="brand-mark">L</span><span>LINKORA</span></a>
+      <a class="back-link" href="index.html">← Back to website</a>
+      <div class="form-heading"><span class="eyebrow">YOUR LINKORA SPACE</span><h2 id="formTitle">Welcome back</h2><p id="formSubtitle">Log in to continue to your account.</p></div>
+      <div class="auth-tabs" role="tablist"><button class="active" id="loginTab" role="tab" aria-selected="true">Log in</button><button id="registerTab" role="tab" aria-selected="false">Create account</button></div>
+      <form id="authForm" novalidate>
+        <label class="field" id="usernameWrap" hidden><span>Username</span><input id="username" name="username" type="text" autocomplete="username" placeholder="Choose a username" minlength="3" maxlength="24"><small>Your public name on LINKORA.</small></label>
+        <label class="field"><span>Email address</span><input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required></label>
+        <label class="field"><span>Password</span><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="8" required><button id="showPassword" type="button">Show</button></div><small id="passwordHint" hidden>Use at least 8 characters.</small></label>
+        <div class="form-options" id="loginOptions"><label class="remember"><input type="checkbox" id="remember"><span>Remember me</span></label><button type="button" class="text-button" id="forgotButton">Forgot password?</button></div>
+        <button class="submit-button" type="submit" id="submitButton">Log in <span>→</span></button><p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+      </form>
+      <p class="form-note">Your account gives you one place to manage your numbers, gifts and orders.</p>
+    </div>
+    <footer class="form-footer">© <span id="year"></span> LINKORA. All rights reserved.</footer>
+  </section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script><script src="public-cms.js?v=20261226-fix8"></script>
+<script src="auth.js"></script>
+</body></html>

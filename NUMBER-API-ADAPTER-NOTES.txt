@@ -1,0 +1,24 @@
+LINKORA VIRTUAL NUMBER TEST MODE
+
+This build contains a frontend simulation only. It does NOT connect to a real SMS/virtual-number provider, does NOT reserve or purchase a real phone number, and does NOT receive real OTP messages.
+
+Current demo flow:
+1. Customer selects a verification service.
+2. Customer selects a country.
+3. A sample NGN price is displayed.
+4. Continue creates a local UI simulation only.
+5. A reserved-looking demo number is displayed for layout testing.
+6. The customer can trigger a clearly labelled simulated OTP.
+
+When a real provider is selected, replace the local demo data in customer.js with secure server-side API calls. Never put provider API keys in browser JavaScript. Recommended future endpoints:
+- GET /api/number-services
+- GET /api/number-countries?service=<service_id>
+- GET /api/number-prices?service=<service_id>&country=<country_id>
+- POST /api/number-orders
+- GET /api/number-orders/:id
+- GET /api/number-orders/:id/messages
+- POST /api/number-orders/:id/cancel
+
+The backend should verify the authenticated customer, check wallet/payment status, reserve the number with the provider, store provider references securely, poll or receive provider webhooks for OTP messages, and enforce order expiry/cancellation/refund rules.
+
+Prices and numbers in this demo are illustrative, not live availability or quotations.

@@ -1,0 +1,6 @@
+/* Shared CMS presentation. Never hide public content while Firestore is loading or unavailable. */
+.cms-announcement,.announcement{box-sizing:border-box;width:100%;padding:10px 18px;background:#175cd3;color:#fff;text-align:center;font:600 12px/1.5 Arial,sans-serif;letter-spacing:.02em}
+.cms-public-links{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-left:auto;font:600 12px/1.4 Arial,sans-serif}
+.cms-public-links a{color:inherit;text-decoration:none;white-space:nowrap;opacity:.88}.cms-public-links a:hover{opacity:1;text-decoration:underline}
+.brand-mark,.brand-symbol{overflow:hidden;flex:0 0 auto}.brand-mark img,.brand-symbol img,.mini-logo img{width:100%;height:100%;max-width:100%;max-height:100%;display:block;object-fit:contain}
+@media(max-width:700px){.cms-public-links{gap:11px;margin:10px auto 0;width:100%;font-size:11px}.topbar .cms-public-links{order:3}.topbar{flex-wrap:wrap}}
