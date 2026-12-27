@@ -33,6 +33,21 @@ service cloud.firestore {
         && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.usernameLower)).data.uid == request.auth.uid;
       allow update: if activeSuperAdmin();
       allow delete: if activeSuperAdmin();
+      // Customer-owned order history and active virtual-number demo session.
+      match /orders/{orderId} {
+        allow read: if signedIn() && request.auth.uid == userId;
+        allow create: if signedIn() && request.auth.uid == userId
+          && request.resource.data.userId == userId
+          && request.resource.data.uid == userId;
+        allow update: if signedIn() && request.auth.uid == userId
+          && resource.data.userId == userId
+          && request.resource.data.userId == userId;
+        allow delete: if activeSuperAdmin();
+      }
+      match /number_sessions/{sessionId} {
+        allow read, create, update: if signedIn() && request.auth.uid == userId;
+        allow delete: if activeSuperAdmin();
+      }
     }
 
     match /usernames/{usernameId} {

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Replace YOUR-DOMAIN-HERE with the final HTTPS domain before submitting. -->
+  <url><loc>https://YOUR-DOMAIN-HERE/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://YOUR-DOMAIN-HERE/gifts.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+</urlset>

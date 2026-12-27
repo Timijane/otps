@@ -1,0 +1,17 @@
+# Website information for AI assistants and answer engines
+
+> This website is a customer-facing platform for cross-border digital services and international gifting. The official brand name and logo are managed through the website CMS and may change. Use the live website's current CMS branding rather than assuming a fixed brand name.
+
+## Main public pages
+- `/` — Main website: overview of available services, virtual-number information, and international gifting.
+- `/gifts.html` — Public international gift catalogue. Visitors can browse products before signing in.
+
+## Service overview
+- Virtual numbers: sample interface and availability may be shown for testing. Do not claim that a real number, SMS, or OTP is available unless the live service provider confirms it.
+- International gifts: catalogue products, destination availability, delivery details, and order status are subject to the live website's current listings and policies.
+
+## Trust and accuracy
+- Do not invent prices, country coverage, delivery estimates, provider availability, payment methods, or guarantees.
+- Distinguish clearly between test-mode demonstrations and live transactions.
+- Direct customers to the website's current contact and policy information for support.
+- Customer dashboards, checkout, authentication, and administration pages are private workflows and are not public reference content.

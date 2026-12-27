@@ -1,6 +1,8 @@
 const welcome=document.getElementById('welcome'),site=document.getElementById('mainSite');
 const $=id=>document.getElementById(id);const SLIDE_DURATION=6500;let current=0,slideTimer=null;
-$('enterSite').addEventListener('click',()=>{welcome.classList.add('hidden');site.classList.remove('hidden');window.scrollTo({top:0,behavior:'instant'});});
+function enterMainSite(){welcome.classList.add('hidden');site.classList.remove('hidden');try{localStorage.setItem('linkora_welcome_seen','1')}catch(e){}window.scrollTo({top:0,behavior:'instant'});}
+if(localStorage.getItem('linkora_welcome_seen')==='1'){welcome.classList.add('hidden');site.classList.remove('hidden');}
+$('enterSite').addEventListener('click',enterMainSite);if($('skipWelcome'))$('skipWelcome').addEventListener('click',enterMainSite);
 const defaultSlides=[
  {eyebrow:'YOUR WORLD, MORE CONNECTED',title:'Bring the world|closer to you.',text:'From instant virtual number access to meaningful gifts delivered internationally, LINKORA makes cross-border connections feel effortless.',caption:'CONNECTION WITHOUT BORDERS',headline:'Your next connection starts here.',image:'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=90'},
  {eyebrow:'DIGITAL SERVICES, WITHOUT DISTANCE',title:'Connect beyond|your borders.',text:'Explore virtual numbers for verification across countries and the digital platforms you use every day.',caption:'VIRTUAL NUMBERS, GLOBAL REACH',headline:'A simpler way to get connected.',image:'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=90'},

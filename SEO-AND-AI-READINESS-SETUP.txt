@@ -1,0 +1,27 @@
+SEO + AI DISCOVERY IMPLEMENTATION
+=================================
+
+Implemented in this local build
+- CMS-aware page titles, descriptions, browser/app labels, favicons and social-preview metadata.
+- Open Graph and X/Twitter card metadata, using the current CMS logo as the social image where available.
+- Schema.org JSON-LD for the public homepage and gift collection.
+- Public-page index directives; private account, authentication, checkout and admin pages are marked noindex.
+- robots.txt, sitemap.xml template and llms.txt for AI-answer-engine context.
+- PWA manifest is rebuilt from the current CMS site name and logo URL when CMS data loads. The logo used by the installed app is the CMS logo available at installation/update time.
+
+AFTER YOU BUY AND CONNECT THE DOMAIN
+1. Edit seo-config.js and set publicOrigin to the exact HTTPS origin, e.g. https://yourdomain.com (no trailing slash).
+2. Replace YOUR-DOMAIN-HERE in robots.txt and sitemap.xml with the exact domain.
+3. Confirm both public pages load on HTTPS: / and /gifts.html.
+4. Submit https://yourdomain.com/sitemap.xml in Google Search Console and Bing Webmaster Tools.
+5. Verify the domain in Search Console using its DNS TXT record.
+6. Create a GA4 property, add the Google tag (G-XXXXXXXXXX) after receiving the measurement ID, and verify realtime events. No Analytics ID was invented or inserted.
+7. Set social preview artwork in the CMS logo/media system if you want a dedicated 1200x630 share image; the current CMS logo is used as a safe fallback.
+8. Reinstall/update the PWA after changing the CMS logo/name if you want the Android launcher icon/name refreshed. Android may retain installed shortcut metadata until the app is reinstalled or updated.
+9. Test structured data with Google's Rich Results Test and inspect the public URLs in Search Console.
+
+IMPORTANT
+- The production domain is not known yet, so canonical URLs and absolute sitemap URLs remain unconfigured. Do not submit the placeholder sitemap before replacing YOUR-DOMAIN-HERE.
+- SEO implementation improves crawlability and machine-readable context; it cannot guarantee a top ranking. Rankings depend on domain history, competition, content quality, links, performance, trust and ongoing updates.
+- No third-party analytics or tracking code has been added. Add the real GA4 ID only after you create the property.
+- The PWA's dynamic manifest uses the CMS logo URL directly. Some Android launchers cache an installed icon; a CMS logo change does not guarantee that an already-installed app icon changes immediately.

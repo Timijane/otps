@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Your global connection",
+  "short_name": "Connect",
+  "description": "Connect across borders with digital services and thoughtful international gifts.",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#152b45",
+  "icons": [
+    {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

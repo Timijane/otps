@@ -4,3 +4,26 @@
 .cms-public-links a{color:inherit;text-decoration:none;white-space:nowrap;opacity:.88}.cms-public-links a:hover{opacity:1;text-decoration:underline}
 .brand-mark,.brand-symbol{overflow:hidden;flex:0 0 auto}.brand-mark img,.brand-symbol img,.mini-logo img{width:100%;height:100%;max-width:100%;max-height:100%;display:block;object-fit:contain}
 @media(max-width:700px){.cms-public-links{gap:11px;margin:10px auto 0;width:100%;font-size:11px}.topbar .cms-public-links{order:3}.topbar{flex-wrap:wrap}}
+
+/* Prevent an outdated hard-coded brand from flashing before CMS branding is applied. */
+html.cms-pending body{visibility:hidden}html.cms-pending{background:#fff}
+.brand-mark,.brand-symbol{background:transparent!important;color:#152b45;border:1px solid #e4e8ed;border-radius:50%;width:40px;height:40px;flex-basis:40px}.brand-mark img,.brand-symbol img,.mini-logo img{background:transparent!important;object-fit:contain}
+@media(max-width:700px){.brand-mark,.brand-symbol{width:36px;height:36px;flex-basis:36px}}
+/* Phase 3: clear announcement, consistent logo scale, and visible CMS-aware loader. */
+.cms-announcement,.announcement{background:#f4f5f2!important;color:#26384c!important;box-shadow:none!important;text-shadow:none!important}
+.brand-mark,.brand-symbol{width:46px!important;height:46px!important;flex-basis:46px!important;border:0!important;border-radius:0!important;background:transparent!important}
+.brand-mark img,.brand-symbol img{object-fit:contain!important;background:transparent!important}
+html.cms-pending body{visibility:visible!important}
+#linkoraBrandLoader{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px;max-width:calc(100vw - 28px);border:1px solid #e7e9e4;border-radius:999px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px rgba(20,35,45,.12);color:#172c42;font-family:Arial,sans-serif;pointer-events:none;opacity:1;transition:opacity .22s ease}
+#linkoraBrandLoader[hidden]{display:none!important}
+#linkoraBrandLoader .loader-word{font-size:12px;font-weight:800;letter-spacing:.12em;white-space:nowrap;transform-origin:center;animation:linkoraCircularSweep 1.35s cubic-bezier(.45,0,.25,1) infinite}
+#linkoraBrandLoader .loader-ring{width:18px;height:18px;flex:0 0 18px;border:2px solid #e4e8e5;border-top-color:#9b6a3f;border-radius:50%;animation:linkoraSpin .72s linear infinite}
+#linkoraBrandLoader .loader-message{font-size:10px;color:#6e7b88;white-space:nowrap}
+#linkoraBrandLoader.is-finishing{opacity:0}
+@keyframes linkoraCircularSweep{0%{transform:translateX(-34vw) rotate(-360deg);opacity:.25}45%{transform:translateX(0) rotate(0deg);opacity:1}100%{transform:translateX(34vw) rotate(360deg);opacity:.25}}
+@keyframes linkoraSpin{to{transform:rotate(360deg)}}
+@media(max-width:480px){#linkoraBrandLoader{gap:8px;padding:9px 12px}#linkoraBrandLoader .loader-message{font-size:9px}}
+.nav-item i{font-style:normal;display:inline-grid;place-items:center;width:22px;flex:0 0 22px}
+@media(max-width:760px){.layout .sidebar{padding:14px 7px}.layout .sidebar nav{gap:5px}.layout .nav-item{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:57px;padding:7px 2px!important;font-size:16px!important}.layout .nav-item span{display:block!important;font-size:8px;line-height:1.15;text-align:center;white-space:normal}.layout .nav-item i{font-size:17px}.layout .logout{display:flex;flex-direction:column;gap:3px}.layout .logout span{display:block!important;font-size:8px}}
+.activity-list{display:grid;gap:10px}.activity-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}.activity-card>div,.activity-card small{display:block}.activity-card small{font-size:10px;color:#78869a;margin-top:5px}.activity-card strong{font-size:11px;color:#92652f}.activity-card>span{font-size:11px;font-weight:700;grid-column:2;grid-row:2}.activity-card>small:last-child{grid-column:1/-1}
+@media(prefers-reduced-motion:reduce){#linkoraBrandLoader .loader-word,#linkoraBrandLoader .loader-ring{animation:none}}

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin-dashboard.html
+Disallow: /dashboard.html
+Disallow: /checkout.html
+Disallow: /auth.html
+
+# Replace YOUR-DOMAIN-HERE after connecting the production domain.
+Sitemap: https://YOUR-DOMAIN-HERE/sitemap.xml

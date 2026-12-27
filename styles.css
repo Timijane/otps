@@ -22,3 +22,10 @@
 footer{gap:20px;flex-wrap:wrap}.footer-brand p{margin:8px 0 0;font-size:11px;color:#738392}.footer-credit{font-size:11px;color:#526b7c;font-weight:700}
 @media(max-width:760px){.hero-visual:after{animation-duration:8s}.slider-progress{width:78px}footer{align-items:flex-start}.footer-brand{width:100%}.footer-credit{order:2}footer>span:last-child{order:3}}
 @media(prefers-reduced-motion:reduce){.hero-visual:after,.device-state{animation:none}.state-numbers{opacity:1}.state-gifts{display:none}}
+
+/* CMS announcement ticker: readable, continuous, pause on hover/focus. */
+.announcement{overflow:hidden;white-space:nowrap;display:block!important;min-height:36px;padding:9px 0!important;background:#f4f7fa;color:#26384c;font-size:12px;line-height:18px}
+.announcement[hidden]{display:none!important}.announcement-track{display:flex;width:max-content;min-width:200%;animation:linkoraTicker 34s linear infinite}.announcement-message{display:block;flex:0 0 50%;padding:0 5vw}.announcement:hover .announcement-track,.announcement:focus-within .announcement-track{animation-play-state:paused}@keyframes linkoraTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.announcement-track{animation:none;min-width:0}.announcement-message:nth-child(2){display:none}}
+
+.welcome-top{position:relative}.welcome-skip{margin-left:auto;border:1px solid #ffffff70;background:#ffffff20;color:inherit;border-radius:999px;padding:8px 15px;font:600 12px inherit;cursor:pointer}.welcome-top{display:flex;align-items:center;gap:16px}.welcome-top .welcome-label{margin-left:auto}.welcome-skip{margin-left:0}

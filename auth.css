@@ -5,3 +5,15 @@
 @media(max-width:680px){.auth-page{display:flex;flex-direction:column}.visual-panel{min-height:auto;padding:24px 20px 16px;border-right:0;border-bottom:1px solid #edf0f2}.brand{display:none}.visual-content{display:flex;flex-direction:column}.intro-copy{margin:0 auto}.intro-copy .eyebrow{font-size:9px}.intro-copy h1{font-size:34px;margin:10px 0 8px}.intro-copy p{font-size:12px;line-height:1.6;max-width:330px}.phone-scene{height:350px;margin:0 auto;width:100%}.phone{transform:scale(.76)}.visual-foot{font-size:9px}.form-panel{min-height:auto;padding:26px 20px 20px}.form-wrap{width:100%;max-width:440px;padding:29px 24px;box-shadow:0 7px 22px rgba(0,0,0,.10)}.mobile-brand{display:inline-flex;margin-bottom:23px}.back-link{float:right;margin:10px 0 0;font-size:10px}.form-heading{clear:both;margin:17px 0 22px}.form-heading h2{font-size:29px}.form-heading p{font-size:12px}.auth-tabs{margin-bottom:21px}.form-note{margin-top:19px}.form-footer{padding-top:14px}}
 @media(max-width:370px){.visual-panel{padding-left:15px;padding-right:15px}.phone-scene{height:325px}.phone{transform:scale(.70)}.form-panel{padding-left:14px;padding-right:14px}.form-wrap{padding:25px 19px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* CMS announcement ticker: readable, continuous, pause on hover/focus. */
+.announcement{overflow:hidden;white-space:nowrap;display:block!important;min-height:36px;padding:9px 0!important;background:#f4f7fa;color:#26384c;font-size:12px;line-height:18px}
+.announcement[hidden]{display:none!important}.announcement-track{display:flex;width:max-content;min-width:200%;animation:linkoraTicker 34s linear infinite}.announcement-message{display:block;flex:0 0 50%;padding:0 5vw}.announcement:hover .announcement-track,.announcement:focus-within .announcement-track{animation-play-state:paused}@keyframes linkoraTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.announcement-track{animation:none;min-width:0}.announcement-message:nth-child(2){display:none}}
+
+/* Brand mark is a transparent logo holder, not a blue tile. */
+.brand-mark,.mini-logo{background:transparent!important;color:var(--brand-dark);border:1px solid #e4e8ed;border-radius:50%;width:42px;height:42px;flex:0 0 42px;font-size:23px}.brand,.mobile-brand{font-size:19px;gap:12px;letter-spacing:.09em}.phone-head .mini-logo{width:25px;height:25px;flex-basis:25px}
+
+/* CMS-driven logo inside the phone preview */
+.phone-head .mini-logo{overflow:hidden;display:grid;place-items:center;background:transparent!important;border:0!important;border-radius:50%!important;padding:0!important}
+.phone-head .mini-logo img{display:block;width:100%;height:100%;object-fit:contain;background:transparent!important}
