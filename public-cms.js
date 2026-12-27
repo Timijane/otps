@@ -1,32 +1,54 @@
-/* LINKORA shared public CMS bridge. All public pages read site_content/global. */
+/* LINKORA public CMS bridge — one shared source of truth for all public pages. */
 (function(){
- const DEFAULT_NAME='LINKORA'; const $=(s,r=document)=>r.querySelector(s); const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
- const BRAND_TOKEN=/LINKORA/gi;
+ 'use strict';
+ const DEFAULT_NAME='LINKORA';
+ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+ const text=(v,fallback='')=>v===undefined||v===null||String(v).trim()===''?fallback:String(v);
+ const brandToken=/LINKORA/gi;
  function setLogo(el,url,name){if(!el)return;let img=$('img',el);if(url){if(!img){el.textContent='';img=document.createElement('img');el.appendChild(img);}img.src=url;img.alt=name+' logo';img.loading='eager';img.decoding='async';img.style.cssText='display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain';}else if(img){img.remove();el.textContent=(name.trim()[0]||'L').toUpperCase();}else el.textContent=(name.trim()[0]||'L').toUpperCase();}
- function replaceBrandText(root,name){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const el=n.parentElement;if(!el||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|OPTION)$/i.test(el.tagName)||el.closest('[data-cms-preserve]'))return NodeFilter.FILTER_REJECT;return n.nodeValue.toUpperCase().includes('LINKORA')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(BRAND_TOKEN,name);});}
- function setBackground(selector,url){const el=$(selector);if(el&&url)el.style.backgroundImage=`url("${String(url).replace(/["\\]/g,'')}")`;}
- function apply(data){data=data||{};const name=String(data.siteName||DEFAULT_NAME).trim()||DEFAULT_NAME;window.linkoraSiteName=name;
-  if(document.title)document.title=document.title.replace(BRAND_TOKEN,name);
-  $$('meta[name="description"]').forEach(m=>{if(data.metaDescription)m.content=String(data.metaDescription).replace(BRAND_TOKEN,name)});
-  $$('.brand,.store-brand,.mobile-brand').forEach(a=>{const mark=$('.brand-mark,.brand-symbol',a);if(mark)setLogo(mark,data.logoUrl,name);});
-  $$('.mini-logo').forEach(el=>setLogo(el,data.logoUrl,name));
-  // Every visible old brand-name occurrence, including text embedded in page mockups and footer copy.
-  replaceBrandText(document.body,name);
-  $$('[data-cms-brand-name]').forEach(el=>el.textContent=name);
-  if(data.faviconUrl){let icon=$('link[rel~="icon"]');if(!icon){icon=document.createElement('link');icon.rel='icon';document.head.appendChild(icon);}icon.href=data.faviconUrl;}
-  // One announcement slot, retaining the existing page's position and design.
-  let bar=$('.announcement');if(!bar&&data.announcementEnabled&&data.announcementText){bar=document.createElement('div');bar.className='announcement cms-announcement';bar.setAttribute('role','status');const header=$('header');if(header)header.insertAdjacentElement('afterend',bar);else document.body.insertAdjacentElement('afterbegin',bar);}
-  if(bar){bar.textContent=String(data.announcementText||'');bar.hidden=!(data.announcementEnabled&&data.announcementText);bar.style.display=bar.hidden?'none':'';}
-  // Homepage hero and supporting photography are sourced from CMS image slots.
-  if(typeof window.linkoraApplyCmsSlides==='function')window.linkoraApplyCmsSlides(data);else window.addEventListener('linkora:home-slides-ready',()=>window.linkoraApplyCmsSlides&&window.linkoraApplyCmsSlides(data),{once:true});
-  if(data.heroTitle){const h=$('#slideTitle');if(h&&!window.linkoraApplyCmsSlides)h.textContent=String(data.heroTitle);}
-  if(data.featuredTitle){const el=$('.gift-showcase h2');if(el)el.textContent=String(data.featuredTitle);}
-  if(data.footerText){$$('footer').forEach(f=>{const targets=$$('p,span',f).filter(el=>!el.closest('a')&&!el.querySelector('#year')&&!el.matches('.footer-credit,[data-cms-key="footer_credit"]'));if(targets.length)targets[0].textContent=String(data.footerText).replace(BRAND_TOKEN,name);});}
-  $$('[data-cms-contact="email"]').forEach(el=>{if(data.contactEmail)el.textContent=data.contactEmail;});$$('[data-cms-contact="phone"]').forEach(el=>{if(data.contactPhone)el.textContent=data.contactPhone;});
-  document.documentElement.dataset.cmsLoaded='true';document.documentElement.classList.remove('cms-pending','cms-failed');window.dispatchEvent(new CustomEvent('linkora:cms-loaded',{detail:data}));
+ function replaceBrandText(root,name){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const el=n.parentElement;if(!el||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|OPTION)$/i.test(el.tagName)||el.closest('[data-cms-preserve]'))return NodeFilter.FILTER_REJECT;return n.nodeValue.toUpperCase().includes('LINKORA')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(brandToken,name);});}
+ function setText(selector,value){if(value===undefined||value===null||String(value)==='')return;const el=$(selector);if(el)el.textContent=String(value);}
+ function setRichLines(el,value){if(!el||!value)return;const parts=String(value).split('|').map(x=>x.trim());el.replaceChildren();if(parts.length===1){el.textContent=parts[0];return;}parts.forEach((part,i)=>{if(i)el.append(document.createElement('br'));if(i===parts.length-1){const em=document.createElement('em');em.textContent=part;el.append(em);}else el.append(document.createTextNode(part));});}
+ function setImage(selector,url){const el=$(selector);if(el&&url)el.style.backgroundImage=`url("${String(url).replace(/["\\]/g,'')}")`;}
+ function applyWelcome(d){
+  const title=$('#welcomeTitle')||$('.welcome-copy h1'); if(d.welcomeTitle)setRichLines(title,d.welcomeTitle);
+  setText('#welcomeDescription',d.welcomeDescription); if(d.welcomeDescription&&!$('#welcomeDescription')){const p=$('.welcome-copy>p:not(.eyebrow)');if(p)p.textContent=d.welcomeDescription;}
+  setText('#welcomeEyebrow',d.welcomeEyebrow);if(d.welcomeEyebrow&&!$('#welcomeEyebrow'))setText('.welcome-copy .eyebrow',d.welcomeEyebrow);
+  setText('#welcomeButton',d.welcomeButton);if(d.welcomeButton)setText('#enterSite',d.welcomeButton+' →');
+  setText('#welcomeNote',d.welcomeNote);if(d.welcomeNote&&!$('#welcomeNote'))setText('.welcome-copy small',d.welcomeNote);
+  setText('#welcomeTopLabel',d.welcomeTopLabel);if(d.welcomeTopLabel&&!$('#welcomeTopLabel'))setText('.welcome-label',d.welcomeTopLabel);
+  if(d.welcomeImageUrl){const art=$('.welcome-art');if(art){let img=$('.cms-welcome-art',art);if(!img){img=document.createElement('img');img.className='cms-welcome-art';img.alt='';img.setAttribute('aria-hidden','true');art.appendChild(img);}img.src=d.welcomeImageUrl;}}
+ }
+ function applySections(d){
+  setText('[data-cms="introEyebrow"]',d.introEyebrow);setText('[data-cms="introText"]',d.introText);
+  setText('[data-cms="digitalEyebrow"]',d.digitalEyebrow);setRichLines($('.digital-card h2'),d.digitalTitle);setText('[data-cms="digitalDescription"]',d.digitalDescription);
+  ['digitalFeature1','digitalFeature2','digitalFeature3'].forEach((k,i)=>{const el=$(`[data-cms="${k}"]`)||$('.digital-card ul')?.children[i];if(el&&d[k])el.textContent=d[k];});
+  setText('[data-cms="digitalButton"]',d.digitalButton);if(d.digitalImageUrl)setImage('.digital-art',d.digitalImageUrl);
+  setText('[data-cms="giftsEyebrow"]',d.giftsEyebrow);setRichLines($('.gift-card h2'),d.giftsTitle);setText('[data-cms="giftsDescription"]',d.giftsDescription);
+  ['giftsFeature1','giftsFeature2','giftsFeature3'].forEach((k,i)=>{const el=$(`[data-cms="${k}"]`)||$('.gift-card ul')?.children[i];if(el&&d[k])el.textContent=d[k];});
+  setText('[data-cms="giftsButton"]',d.giftsButton);
+  setText('[data-cms="showcaseEyebrow"]',d.showcaseEyebrow);setRichLines($('.gift-showcase h2'),d.featuredTitle||d.showcaseTitle);setText('[data-cms="showcaseDescription"]',d.showcaseDescription);setText('[data-cms="showcaseButton"]',d.showcaseButton);
+  setText('[data-cms="howEyebrow"]',d.howEyebrow);setRichLines($('.how h2'),d.howTitle);
+  ['step1','step2','step3'].forEach((prefix,i)=>{const article=$$('.steps article')[i];if(!article)return;if(d[prefix+'Title'])$('h3',article).textContent=d[prefix+'Title'];if(d[prefix+'Description'])$('p',article).textContent=d[prefix+'Description'];});
+  if(Array.isArray(d.otherHomepageImages)){if(d.otherHomepageImages[0])setImage('.photo-one',d.otherHomepageImages[0]);if(d.otherHomepageImages[1])setImage('.photo-two',d.otherHomepageImages[1]);}
+ }
+ function apply(data){const d=data||{};const name=text(d.siteName,DEFAULT_NAME).trim()||DEFAULT_NAME;window.linkoraSiteName=name;window.linkoraCmsData=d;
+  if(document.title)document.title=document.title.replace(brandToken,name);
+  $$('meta[name="description"]').forEach(m=>{if(d.metaDescription)m.content=String(d.metaDescription).replace(brandToken,name)});
+  $$('.brand,.store-brand,.mobile-brand').forEach(a=>{const mark=$('.brand-mark,.brand-symbol',a);if(mark)setLogo(mark,d.logoUrl,name);});$$('.mini-logo').forEach(el=>setLogo(el,d.logoUrl,name));
+  replaceBrandText(document.body,name);$$('[data-cms-brand-name]').forEach(el=>el.textContent=name);
+  if(d.faviconUrl){let icon=$('link[rel~="icon"]');if(!icon){icon=document.createElement('link');icon.rel='icon';document.head.appendChild(icon);}icon.href=d.faviconUrl;}
+  let bar=$('.announcement');if(bar){bar.textContent=text(d.announcementText,bar.textContent);bar.hidden=!(d.announcementEnabled&&text(d.announcementText));bar.style.display=bar.hidden?'none':'';}
+  if(!bar&&d.announcementEnabled&&d.announcementText){bar=document.createElement('div');bar.className='announcement cms-announcement';bar.setAttribute('role','status');bar.textContent=d.announcementText;const header=$('header');if(header)header.insertAdjacentElement('afterend',bar);else document.body.insertAdjacentElement('afterbegin',bar);}
+  applyWelcome(d);applySections(d);
+  if(typeof window.linkoraApplyCmsSlides==='function')window.linkoraApplyCmsSlides(d);else window.addEventListener('linkora:home-slides-ready',()=>window.linkoraApplyCmsSlides&&window.linkoraApplyCmsSlides(d),{once:true});
+  if(d.footerText){$$('footer').forEach(f=>{const p=$('p',f);if(p)p.textContent=String(d.footerText).replace(brandToken,name);});}
+  const footerMap={cmsFooterTagline:'.footer-brand p',cmsFooterCredit:'.footer-credit','cmsFooterCopyright':'[data-cms-key="footer_copyright"]'};Object.entries(footerMap).forEach(([k,s])=>{if(d[k]){const el=$(s);if(el)el.textContent=String(d[k]).replace(brandToken,name);}});
+  $$('[data-cms-contact="email"]').forEach(el=>{if(d.contactEmail)el.textContent=d.contactEmail;});$$('[data-cms-contact="phone"]').forEach(el=>{if(d.contactPhone)el.textContent=d.contactPhone;});
+  document.documentElement.dataset.cmsLoaded='true';document.documentElement.classList.remove('cms-pending','cms-failed');window.dispatchEvent(new CustomEvent('linkora:cms-loaded',{detail:d}));
  }
  function addPublicLinks(){const path=location.pathname.split('/').pop()||'index.html';if(path==='auth.html'){const host=$('.visual-panel');if(!host||$('.cms-public-links',host))return;const nav=document.createElement('nav');nav.className='cms-public-links';nav.setAttribute('aria-label','Main navigation');nav.innerHTML='<a href="index.html">Home</a><a href="gifts.html">International gifts</a>';const brand=$('.brand',host);if(brand)brand.insertAdjacentElement('afterend',nav);else host.insertAdjacentElement('afterbegin',nav);}else if(path==='checkout.html'){const header=$('header');if(!header||$('.cms-public-links',header))return;const nav=document.createElement('nav');nav.className='cms-public-links';nav.setAttribute('aria-label','Main navigation');nav.innerHTML='<a href="index.html">Home</a><a href="gifts.html">International gifts</a><a href="auth.html?next=dashboard">My account</a>';header.appendChild(nav);}else if(path==='dashboard.html'){const header=$('.topbar');if(header&&!$('.cms-public-links',header)){const nav=document.createElement('nav');nav.className='cms-public-links';nav.setAttribute('aria-label','Main navigation');nav.innerHTML='<a href="index.html">Home</a><a href="gifts.html">International gifts</a>';const actions=$('.top-actions',header);header.insertBefore(nav,actions||null);}}}
- async function getDb(){for(let i=0;i<80;i++){const db=window.linkoraDb||(typeof linkoraDb!=='undefined'?linkoraDb:null);if(db&&db.collection)return db;await new Promise(r=>setTimeout(r,50));}throw new Error('Firebase Firestore was not initialized on this page.');}
+ async function getDb(){for(let i=0;i<100;i++){const db=window.linkoraDb||(typeof linkoraDb!=='undefined'?linkoraDb:null);if(db&&db.collection)return db;await new Promise(r=>setTimeout(r,50));}throw new Error('Firebase Firestore was not initialized on this page.');}
  async function start(){addPublicLinks();try{const db=await getDb();const snap=await db.collection('site_content').doc('global').get();if(snap.exists)apply(snap.data());else{apply({});document.documentElement.dataset.cmsLoaded='empty';}}catch(e){console.error('LINKORA public CMS load failed:',e);document.documentElement.dataset.cmsLoaded='error';document.documentElement.dataset.cmsError=e.message||String(e);document.documentElement.classList.remove('cms-pending','cms-failed');apply({});}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
